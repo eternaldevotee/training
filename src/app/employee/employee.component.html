@@ -1,0 +1,58 @@
+<div class="container">
+  <div class="p-5 bg-secondary text-light">
+    <table class="table table-bordered table-striped w-50">
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Salary</th>
+      </tr>
+      <tr>
+        <td>
+          {{emp.id}}
+        </td>
+        <td>
+          {{emp.name}}
+        </td>
+        <td>
+          {{emp.salary}}
+        </td>
+
+      </tr>
+    </table>
+    <button type="button" class="btn btn-primary" (click)="empinfo()">empinfo</button>
+
+  </div>
+
+  <div class="p-5 bg-dark text-light w-75" style="border-radius: 20pt; margin-top: 20pt;">
+    <table class="table table-bordered table-striped w-50" >
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Salary</th>
+      </tr>
+      <tr *ngFor="let e of emp1">
+        <td>
+           {{e.id}}
+        </td>
+        <td>
+           {{e.name}}
+        </td>
+        <td>
+           {{e.salary}}
+        </td>
+
+      </tr>
+    </table>
+
+        <button type="button" class="btn btn-primary" (click)="emp1info()">empinfo</button>
+
+  </div>
+
+  <div>
+  <img src="empimage.jpg">
+  </div>
+  <div>
+  <img [src]="imgsrc1" [width]="width" [height]="height" class="mt-5 border border-primary">
+</div>
+
+</div>

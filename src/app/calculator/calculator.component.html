@@ -1,0 +1,37 @@
+<div class="container">
+  <form class="bg-dark p-5 m-5 w-50 text-light" style="border-radius: 20pt;">
+    <div class="form-group">
+      <label>Enter no1</label>
+      <input type="number" class="form-control" [(ngModel)]="calc.n1" [ngModelOptions]="{standalone: true}"
+        placeholder="enter no1">
+    </div>
+
+    <div class="form-group">
+      <label>Enter no2</label>
+      <input type="number" class="form-control" [(ngModel)]="calc.n2" [ngModelOptions]="{standalone: true}"
+        placeholder="enter no2">
+    </div>
+
+    <div class="form-group mt-2 mb-2 border border-primary p-3" style="border-radius: 20pt;">
+      <label>Result {{calc.n3}}</label>
+      <label></label>
+    </div>
+    <div class="form-group">
+      <div>
+        <button class="btn btn-primary mt-1" (click)="addition()">addition</button>
+        <button class="btn btn-primary" style="margin-left: 4pt;" (click)="subtraction()">subtraction</button>
+      </div>
+      <div>
+        <button class="btn btn-primary" style="margin-top: 4pt;" (click)="multiplication()">multiplication</button>
+        <button class="btn btn-primary" style="margin-left: 4pt;" (click)="division()">division</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="bg-success p-5 m-5 w-50 text-light" style="border-radius: 20pt;"[hidden]="!status">
+    <p>Addition is {{calc.n1+calc.n2}}</p>
+    <p>Subtraction  is {{calc.n1-calc.n2}}</p>
+    <p>Multiplication is {{calc.n1*calc.n2}}</p>
+    <p>Division is {{calc.n1/calc.n2}}</p>
+  </div>
+</div>

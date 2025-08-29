@@ -1,0 +1,82 @@
+<div class="container">
+
+    <div class="p-5 m-5 bg-success text-warning w-75">
+        <h3>All Employee Data</h3>
+       <table class="table table-bordered table-striped">
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Dob</th>
+            <th>Salary</th>
+        </tr>
+        <tr *ngFor="let u of user">
+            <td>{{u.id}}</td>
+            <td>{{u.name}}</td>
+            <td>{{u.dob|date}}</td>
+            <td>{{u.salary|currency}}</td>
+        </tr>
+       </table>        
+    </div>
+    <div class="p-5 m-5 bg-primary text-light w-75">
+        <h3>All Employee Data With Salary>=30000</h3>
+       <table class="table table-bordered table-striped">
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Dob</th>
+            <th>Salary</th>
+        </tr>
+        <tr *ngFor="let u of user">
+            <td *ngIf="u.salary>=30000">{{u.id}}</td>
+            <td *ngIf="u.salary>=30000">{{u.name}}</td>
+            <td *ngIf="u.salary>=30000">{{u.dob|date}}</td>
+            <td *ngIf="u.salary>=30000">{{u.salary|currency}}</td>
+        </tr>
+       </table>        
+    </div>
+
+        <div class="p-5 m-5 bg-success text-warning w-75">
+        <h3>All Employee Data With Ng Switch Case</h3>
+       <table class="table table-bordered table-striped">
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Dob</th>
+            <th>Salary</th>
+            <th>Designation</th>
+        </tr>
+        <tr *ngFor="let u of user" [ngSwitch]="u.salary">
+            <td>{{u.id}}</td>
+            <td>{{u.name}}</td>
+            <td>{{u.dob|date}}</td>
+            <td>{{u.salary|currency}}</td>
+            <td>
+               
+                <span *ngSwitchCase="22000" class="text-warning bg-success">
+                         Engineer
+                </span>
+                <span *ngSwitchCase="29000" class="text-warning bg-success">
+                         Software Engineer
+                </span>
+
+                <span *ngSwitchCase="32000" class="text-warning bg-success">
+                         Sr Engineer
+                </span>
+                <span *ngSwitchCase="41000" class="text-warning bg-success">
+                     technical manager                         
+                </span>
+
+                 <span *ngSwitchCase="51000" class="text-warning bg-success">
+                         Manager
+                </span>
+
+                <span *ngSwitchCase="62000" class="text-warning bg-success">
+                         Director
+                </span>
+
+            </td>
+        </tr>
+       </table>        
+    </div>
+
+</div>
