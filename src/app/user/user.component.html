@@ -79,4 +79,53 @@
        </table>        
     </div>
 
+    
+    <div class="p-5 m-5 bg-success text-warning w-75">
+        <h3>All Employee Data Using Pipe</h3>
+       <table class="table table-bordered table-striped">
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Dob</th>
+            <th>Dob</th>
+            <th>Salary</th>
+            <th>Salary</th>
+            <th>percent</th>
+        </tr>
+        <tr *ngFor="let u of user">
+            <td>{{u.id}}</td>
+            <td>{{u.name|uppercase|slice:0:4}}</td>
+            <td>{{u.dob|date}}</td>
+            <td>{{u.dob|date:'fullDate'|uppercase}}</td>
+            <td>{{u.salary|currency:'Rs'}}</td>
+            <td>{{u.salary|currency:'₹'}}</td>
+            <td>{{.02|percent}}</td>
+        </tr>
+       </table>        
+    </div>
+    <div class="border border-primary bg-success text-light p-5 m-5 w-75">
+        <h1>In json format</h1>
+        {{user|json}}
+    </div>
+    
+    <div>
+       
+        <form  class="p-5 bg-success m-5 text-info w-50">
+             <h2>Pipe Test</h2>
+        power of 2 to the power 3 is {{2|power:3}}
+            <div class="form-group">
+                <label>Enter Base</label>
+                <input placeholder="enter base"  [(ngModel)]="base"  [ngModelOptions]="{standalone: true}" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Enter Exponent</label>
+                <input placeholder="enter exponent" [(ngModel)]="exponent"  [ngModelOptions]="{standalone: true}" class="form-control">
+            </div>
+            <div class="form-group">
+                  <label>Power of {{base}} with exponent {{exponent}} is {{base|power:exponent}}</label>
+            </div>    
+
+        </form>
+    </div>
+
 </div>

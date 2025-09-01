@@ -1,0 +1,13 @@
+<div class="container bg-info">
+
+     <div class="p-5 m-5 bg-success text-light">
+         isbn                  name                   cost
+     </div>
+    <div *ngFor="let book of b2" class="p-5 m-5 bg-success text-light">
+         <p>  {{book.isbn}} --  {{book.bname}} --- {{book.cost}}</p>
+    </div>
+
+     <div class="p-5 m-5 bg-info text-light">
+        {{b2|json}}
+     </div>
+</div>
